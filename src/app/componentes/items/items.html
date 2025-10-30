@@ -1,0 +1,38 @@
+<p>items works!</p>
+<!-- <div class="container">
+  <h1 class="title">Pokédex Angular 20</h1>
+
+  <div *ngIf="loading" class="loading">Cargando Pokémon...</div>
+
+  <div *ngIf="!loading" class="grid">
+    <div *ngFor="let p of pokemons" class="card">
+      <img [src]="p.sprites.front_default" [alt]="p.name">
+      <h2>{{ p.name | titlecase }}</h2>
+      <p><strong>ID:</strong> {{ p.id }}</p>
+      <p><strong>Tipo:</strong> {{ p.types[0].type.name }}</p>
+    </div>
+  </div>
+</div> -->
+<div class="container py-5">
+  <h1 class="text-center mb-5 display-4 fw-bold text-primary">Pokemones</h1>
+  <div *ngIf="loading" class="d-flex justify-content-center align-items-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <span class="ms-2 fs-5">Cargando Pokémon...</span>
+  </div>
+
+  <div *ngIf="!loading" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    <div *ngFor="let p of pokemons" class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-scale">
+        <img [src]="p.sprites.front_default" [alt]="p.name" 
+            class="card-img-top mx-auto mt-3" style="width:120px; height:120px;">
+        <div class="card-body">
+          <h5 class="card-title text-capitalize">{{ p.name }}</h5>
+          <p class="card-text mb-1"><strong>ID:</strong> {{ p.id }}</p>
+          <p class="card-text mb-1"><strong>Tipo:</strong> {{ p.types[0].type.name | titlecase }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
